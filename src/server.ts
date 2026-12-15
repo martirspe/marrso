@@ -10,6 +10,7 @@ import { randomUUID } from 'node:crypto';
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 import { hasAdvertisingConsent, metaConfigured, sendMetaEvent } from './meta-conversions';
 import { contactEmailContent } from './contact-email';
+import { validateServerEnv } from './server-env.mjs';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -268,7 +269,7 @@ app.use((req, res, next) => {
  * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
  */
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
-  const port = process.env['PORT'] || 4000;
+  const { port } = validateServerEnv(process.env);
   app.listen(port, (error) => {
     if (error) {
       throw error;

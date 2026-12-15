@@ -37,6 +37,8 @@ git status --short
 git rev-parse --short HEAD
 ```
 
+La interfaz operativa común se ejecuta desde la raíz del proyecto con Bash. En desarrollo: `bash ops dev setup` instala dependencias, `bash ops dev up` inicia Angular en primer plano y `bash ops dev check` valida entorno, tipos, lint y pruebas unitarias. `dev down` y `dev logs` no aplican porque el servidor local corre en primer plano. En el VPS, `prod` solo funciona desde `/opt/marrso` en Linux. No ejecutes el adaptador completo con `sudo`; el usuario de despliegue necesita acceso a Docker, y ese acceso equivale a privilegios de root en un daemon convencional.
+
 El repositorio debe quedar en `main` y sin cambios locales. Si el repositorio requiere autenticación, configura el acceso Git del usuario del VPS antes de clonar. Conservar `.git` permite actualizar y revertir por commit.
 
 ## 3. Copiar el `.env` privado
@@ -55,6 +57,8 @@ chmod 600 .env
 docker compose config --quiet
 ```
 
+El `.env` es el único archivo activo de configuración privada de esta instalación. Compose fija `APP_ENV=production` y `NODE_ENV=production`; las credenciales de este VPS deben ser propias de MARRSO producción. No se requiere npm en el VPS.
+
 El archivo `.env` debe pertenecer al usuario que ejecuta `docker compose` (por ejemplo, `devops`) y tener permisos `600`. Si se copió con `sudo` y quedó a nombre de `root`, corrige la propiedad con `sudo chown "$USER:$USER" .env` antes de ejecutar el despliegue sin `sudo`.
 
 Si necesitas recrearlo, copia `.env.production.example` a `.env` y completa `WEB_PORT`, `AWS_REGION`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `SES_CONFIGURATION_SET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` y `CERTBOT_EMAIL`. Usa `SES_CONFIGURATION_SET=marrso-prod-contact`, `CONTACT_FROM_EMAIL=notificaciones@marrso.com` y `CONTACT_TO_EMAIL=contacto@marrso.com`. El destinatario debe ser un buzón atendido. Antes de cambiar el remitente en el VPS, aplica Terraform con `from_email=notificaciones@marrso.com`: la política IAM limita el envío a esa dirección. No pongas credenciales en `public/`, archivos versionados, argumentos de comandos ni mensajes de chat.
@@ -71,12 +75,13 @@ En el VPS:
 
 ```bash
 cd /opt/marrso
-bash scripts/deploy.sh
+bash ops prod check
+bash ops prod first
 ```
 
 El script valida `.env`, construye la imagen, inicia Docker Compose y espera a que el healthcheck de `/healthz` indique que la aplicación está lista. Después crea el vhost nginx si falta, prueba y recarga nginx, y solicita el certificado para `marrso.com` y `www.marrso.com`. La aplicación solo escucha en loopback mediante `WEB_PORT` (8090 por defecto).
 
-Antes de desplegar puedes ejecutar `bash scripts/deploy.sh --check` para verificar Docker, `.env` y Compose sin cambiar los servicios. `--skip-nginx` despliega solo el contenedor; `--skip-tls` configura nginx sin solicitar un certificado. Al igual que en los otros proyectos del VPS, `--pull` exige un árbol de Git limpio y usa `git pull --ff-only`.
+`prod check` verifica Docker, `.env` y Compose sin cambiar los servicios. El preflight del script comprueba los campos necesarios para el despliegue; la validación tipada completa se ejecuta en el arranque del contenedor antes de escuchar. `scripts/deploy.sh` sigue disponible para los flags especiales: `--skip-nginx` despliega solo el contenedor; `--skip-tls` configura nginx sin solicitar un certificado. `--pull` exige un árbol de Git limpio y usa `git pull --ff-only`.
 
 Si DNS aún no apunta al VPS, prepara el contenedor y nginx con `bash scripts/deploy.sh --skip-tls`; ejecuta después `bash scripts/deploy.sh` cuando ambos nombres resuelvan y el puerto 80 sea accesible. El script no reescribe un vhost existente: si cambias `WEB_PORT`, actualiza también su `proxy_pass`.
 
@@ -85,13 +90,13 @@ Si DNS aún no apunta al VPS, prepara el contenedor y nginx con `bash scripts/de
 En el VPS:
 
 ```bash
-docker compose ps
+bash ops prod status
 curl -fsS -H 'Host: marrso.com' http://127.0.0.1:8090/healthz >/dev/null
 curl -I https://marrso.com/
 curl -I https://www.marrso.com/contacto
 sudo nginx -t
 sudo certbot certificates
-docker compose logs --tail=100 app
+bash ops prod logs
 ```
 
 Sustituye `8090` si cambiaste `WEB_PORT`. Comprueba las páginas en escritorio y móvil. Envía una consulta real desde `/contacto`: debe llegar a `CONTACT_TO_EMAIL` y permitir responder a la dirección del visitante. Revisa las alarmas `marrso-prod-ses-bounce-rate` y `marrso-prod-ses-complaint-rate`, y la suscripción SNS confirmada. No imprimas el contenido de `.env` en logs ni tickets.
@@ -103,7 +108,7 @@ Anota el commit desplegado. En el VPS:
 ```bash
 cd /opt/marrso
 git rev-parse --short HEAD
-bash scripts/deploy.sh --pull
+bash ops prod update
 git rev-parse --short HEAD
 ```
 
@@ -112,14 +117,14 @@ git rev-parse --short HEAD
 ```bash
 cd /opt/marrso
 git switch --detach COMMIT_ANTERIOR
-bash scripts/deploy.sh
+bash ops prod first
 ```
 
 Cuando la incidencia esté corregida, vuelve a `main` y despliega:
 
 ```bash
 git switch main
-bash scripts/deploy.sh --pull
+bash ops prod update
 ```
 
 ## 8. Diagnóstico rápido

@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "serve:ssr:marrso-studio": "node dist/marrso-studio/server/server.mjs",
     "lint": "eslint \"src/**/*.html\"",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json"
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "env:check": "node scripts/env-check.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",

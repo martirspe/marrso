@@ -2,6 +2,8 @@
 
 Sitio web de MARRSO para presentar sus servicios, productos y proyectos, y recibir consultas comerciales. Está desarrollado con Angular 22, renderizado en servidor y prerenderizado de las rutas públicas. Un servidor Express atiende `POST /api/contact` y envía las consultas mediante Amazon SES.
 
+Configuración y operación: [entorno](docs/ENVIRONMENT.md), [despliegue](docs/DEPLOYMENT.md) y [comandos](docs/OPERATIONS.md). Esta aplicación adopta de forma piloto el estándar independiente MDS `0.1.0-draft`.
+
 ## Requisitos
 
 - Node.js compatible con Angular 22 y npm.

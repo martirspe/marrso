@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+
+usage() {
+  cat <<'EOF'
+Uso: bash ops <dev|prod> <acción>
+  dev: setup, up, check
+  prod (solo en /opt/marrso del VPS): check, first, update, logs, status
+
+Las acciones no listadas no están disponibles. El despliegue antiguo conserva sus flags en scripts/deploy.sh.
+EOF
+}
+
+if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then usage; exit 0; fi
+if [[ $# -ne 2 ]]; then usage >&2; exit 2; fi
+
+if [[ "$1" == prod ]]; then
+  if [[ "$(uname -s)" != Linux || "$ROOT" != /opt/marrso ]]; then
+    echo 'Las acciones prod requieren ejecutarse en /opt/marrso del VPS Linux autorizado.' >&2
+    exit 2
+  fi
+  case "$2" in
+    check) echo 'Ejecutando preflight: scripts/deploy.sh --check'; exec bash scripts/deploy.sh --check ;;
+    first) echo 'Ejecutando primer despliegue: scripts/deploy.sh'; exec bash scripts/deploy.sh ;;
+    update) echo 'Ejecutando actualización: scripts/deploy.sh --pull'; exec bash scripts/deploy.sh --pull ;;
+    logs) echo 'Mostrando logs de app'; exec docker compose logs --tail=100 -f app ;;
+    status) echo 'Mostrando estado de Compose'; exec docker compose ps ;;
+    *) echo "Acción prod no disponible: $2" >&2; exit 2 ;;
+  esac
+fi
+
+if [[ "$1" == dev ]]; then
+  case "$2" in
+    setup) echo 'Instalando dependencias desde package-lock.json'; exec npm ci ;;
+    up) echo 'Iniciando Angular en primer plano'; exec npm start ;;
+    check)
+      echo 'Validando entorno, tipos, lint y pruebas unitarias'
+      npm run env:check
+      npm run typecheck
+      npm run lint
+      exec npm run test:unit ;;
+    *) echo "Acción dev no disponible: $2" >&2; exit 2 ;;
+  esac
+fi
+
+echo "Entorno no disponible: $1" >&2
+exit 2

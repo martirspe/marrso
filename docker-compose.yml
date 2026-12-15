@@ -9,6 +9,7 @@ services:
     environment:
       TZ: ${TZ:-America/Lima}
       NODE_ENV: production
+      APP_ENV: production
       PORT: '4000'
       NG_ALLOWED_HOSTS: marrso.com,www.marrso.com,localhost,127.0.0.1
       NG_TRUST_PROXY_HEADERS: x-forwarded-proto
