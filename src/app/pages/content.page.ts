@@ -6,6 +6,7 @@ import { SiteShellComponent } from '../shared/site-shell.component';
 import { EcosystemComponent } from '../shared/ecosystem.component';
 import { EngineeringComponent } from '../shared/engineering.component';
 import { OrbitArtComponent } from '../shared/orbit-art.component';
+import { PRODUCTS, UPCOMING } from '../shared/product-catalog';
 
 const CONTENT = {
   ecosistema: {
@@ -17,20 +18,20 @@ const CONTENT = {
   servicios: {
     label: 'Servicios',
     eyebrow: 'SERVICIOS MARRSO',
-    title: 'Conectamos tu marca, tu web y tu operación.',
-    lede: 'Desarrollamos software para resolver cómo trabaja tu negocio. Integramos branding y diseño web para que lo que comunicas, lo que vendes y lo que gestionas funcionen en conjunto.',
+    title: 'Tecnología para mejorar cómo opera tu empresa.',
+    lede: 'Desarrollamos software, integramos sistemas y aplicamos inteligencia artificial a procesos concretos. También diseñamos marcas y experiencias web, como encargos independientes o dentro del mismo proyecto.',
   },
   nosotros: {
     label: 'Estudio',
     eyebrow: 'EL ESTUDIO',
-    title: 'Experiencia que conecta negocio y tecnología.',
+    title: 'Ingeniería para empresas que están cambiando.',
     lede: 'Somos un estudio peruano de software e IA aplicada con trayectoria desde 2012. Evolucionamos del desarrollo web y el comercio electrónico hacia plataformas empresariales, automatización y cloud.',
   },
   proyectos: {
     label: 'Proyectos',
     eyebrow: 'PROYECTOS MARRSO',
-    title: 'Así aplicamos nuestra ingeniería.',
-    lede: 'Explora el ecosistema de productos MARRSO y las áreas donde combinamos software, inteligencia artificial e infraestructura cloud.',
+    title: 'Cómo construimos software para la operación.',
+    lede: 'Explora una implementación propia de MARRSO y las decisiones de ingeniería que conectan un problema operativo con un producto.',
   },
 } as const;
 @Component({
@@ -76,7 +77,7 @@ const CONTENT = {
           @if (page() === 'proyectos') {
             <div class="projects-actions">
               <a class="button primary" routerLink="/proyectos" fragment="productos"
-                >Explorar productos</a
+                >Ver el caso de Reclamo Fácil</a
               >
               <a class="text-link" routerLink="/contacto">Hablemos de tu proyecto</a>
             </div>
@@ -90,18 +91,14 @@ const CONTENT = {
           }
         </nav>
       }
-      @if (page() === 'ecosistema' || page() === 'proyectos') {
+      @if (page() === 'ecosistema') {
         <section class="section projects-catalog" id="productos" aria-labelledby="products-title">
           <div class="site-container">
             <div class="section-head">
               <div>
                 <p class="eyebrow">DESDE EL ESTUDIO</p>
                 <h2 class="h2" id="products-title">
-                  {{
-                    page() === 'proyectos'
-                      ? 'Explora nuestros productos y sus casos de uso.'
-                      : 'Distintas necesidades. Productos especializados.'
-                  }}
+                  Distintas necesidades. Productos especializados.
                 </h2>
               </div>
               <p>
@@ -110,26 +107,78 @@ const CONTENT = {
               </p>
             </div>
             <app-ecosystem />
+            <a class="text-link" routerLink="/proyectos" fragment="reclamo"
+              >Cómo construimos Reclamo Fácil</a
+            >
           </div>
         </section>
-        @if (page() === 'proyectos') {
-          <section class="section projects-next" aria-labelledby="projects-next-title">
-            <div class="site-container approach">
-              <p class="eyebrow">EL SIGUIENTE PROYECTO</p>
-              <div>
-                <h2 class="h2" id="projects-next-title">Tu contexto define<br />la solución.</h2>
-                <p class="lede">
-                  Una plataforma empresarial. Un sistema de atención con IA. La integración de una
-                  operación fragmentada. Partimos del problema para diseñar una arquitectura que
-                  tenga sentido.
-                </p>
-                <div class="projects-next-actions">
-                  <a class="text-link" routerLink="/servicios">Explorar nuestras capacidades</a>
+      }
+      @if (page() === 'proyectos') {
+        <section class="section projects-catalog" id="productos" aria-labelledby="case-title">
+          <div class="site-container">
+            <article id="reclamo" class="project-case">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">PRODUCTO PROPIO · SOFTWARE EMPRESARIAL</p>
+                  <h2 class="h2" id="case-title">Reclamo Fácil</h2>
                 </div>
+                <p>
+                  Una plataforma SaaS para registrar, atender y dar seguimiento a reclamaciones
+                  desde un Libro de Reclamaciones Virtual.
+                </p>
+              </div>
+              <dl class="case-details">
+                <div>
+                  <dt>El proceso</dt>
+                  <dd>Centralizar la recepción de solicitudes y el seguimiento de su respuesta.</dd>
+                </div>
+                <div>
+                  <dt>El flujo</dt>
+                  <dd>
+                    El cliente registra su reclamación y la organización gestiona su atención.
+                  </dd>
+                </div>
+                <div>
+                  <dt>La arquitectura</dt>
+                  <dd>
+                    Una plataforma multiempresa que separa la información de cada organización.
+                  </dd>
+                </div>
+              </dl>
+              <a class="text-link" routerLink="/ecosistema" fragment="reclamo"
+                >Ver la demostración conceptual</a
+              >
+            </article>
+            <nav class="project-directory" aria-label="Otros productos de MARRSO">
+              <a class="text-link" routerLink="/ecosistema">Explorar el catálogo de productos</a>
+              <ul>
+                @for (product of otherProducts; track product.id) {
+                  <li [id]="product.id">
+                    <a class="text-link" routerLink="/ecosistema" [fragment]="product.id">{{
+                      product.name
+                    }}</a>
+                  </li>
+                }
+              </ul>
+            </nav>
+          </div>
+        </section>
+        <section class="section projects-next" aria-labelledby="projects-next-title">
+          <div class="site-container approach">
+            <p class="eyebrow">SOFTWARE A MEDIDA</p>
+            <div>
+              <h2 class="h2" id="projects-next-title">¿Tienes un proceso que quieres mejorar?</h2>
+              <p class="lede">
+                Podemos ayudarte a identificar qué necesita el equipo, qué sistemas hay que conectar
+                y qué alcance tendría una primera versión.
+              </p>
+              <div class="projects-next-actions">
+                <a class="button primary" routerLink="/contacto">Cuéntanos tu proyecto</a>
+                <a class="text-link" routerLink="/servicios">Explorar servicios</a>
               </div>
             </div>
-          </section>
-        }
+          </div>
+        </section>
       }
       @if (page() === 'servicios') {
         <section class="section services-intro" aria-labelledby="services-approach">
@@ -158,6 +207,9 @@ const CONTENT = {
                 <span class="eyebrow">{{ service.category }}</span>
                 <h2 [id]="service.id + '-title'">{{ service.name }}</h2>
                 <p>{{ service.text }}</p>
+                <p class="service-example">
+                  <strong>Ejemplo de alcance</strong> {{ service.example }}
+                </p>
                 <ul>
                   @for (item of service.items; track item) {
                     <li>
@@ -185,14 +237,16 @@ const CONTENT = {
             <div class="studio-art"><app-orbit-art [paused]="true" /></div>
             <div>
               <p class="eyebrow">SOFTWARE × IA × CLOUD</p>
-              <h2 class="h2">Construir bien.<br />Pensar a largo plazo.</h2>
+              <h2 class="h2">Del comercio electrónico al software empresarial.</h2>
               <p class="lede">
-                Combinamos ingeniería de software, inteligencia artificial y arquitectura cloud para
-                convertir desafíos complejos en sistemas funcionales, seguros y escalables.
+                Empezamos creando sitios web y tiendas en línea. Hoy también desarrollamos las
+                aplicaciones, integraciones y plataformas que sostienen el trabajo detrás de esos
+                canales.
               </p>
               <p class="lede">
-                Integramos branding y diseño web para dar continuidad entre la identidad del
-                negocio, la experiencia de sus clientes y los sistemas que sostienen su operación.
+                Antes de construir, revisamos cómo trabaja tu equipo, qué herramientas usa y qué
+                necesita cambiar. Ese contexto orienta el alcance, la arquitectura y la puesta en
+                marcha.
               </p>
             </div>
           </div>
@@ -201,7 +255,6 @@ const CONTENT = {
           <div class="site-container values">
             @for (value of values; track value.title) {
               <article>
-                <span class="eyebrow">{{ value.n }}</span>
                 <h2>{{ value.title }}</h2>
                 <p>{{ value.text }}</p>
               </article>
@@ -397,12 +450,14 @@ export class ContentPage {
   private readonly data = toSignal(this.route.data, { initialValue: this.route.snapshot.data });
   readonly page = computed(() => (this.data()['page'] ?? 'servicios') as keyof typeof CONTENT);
   readonly content = computed(() => CONTENT[this.page()]);
+  readonly otherProducts = [...PRODUCTS.filter((product) => product.id !== 'reclamo'), ...UPCOMING];
   readonly services = [
     {
       id: 'software',
       shortName: 'Software',
       category: 'DESARROLLO A MEDIDA',
       name: 'Ingeniería de software',
+      example: 'Un portal interno que reúne solicitudes y muestra su estado por área.',
       text: 'Cuando tus herramientas ya no acompañan tu operación, diseñamos aplicaciones e integraciones adaptadas a tus procesos, usuarios y prioridades.',
       items: [
         'Aplicaciones web empresariales y plataformas SaaS',
@@ -415,6 +470,7 @@ export class ContentPage {
       shortName: 'Inteligencia artificial',
       category: 'INTELIGENCIA APLICADA',
       name: 'Inteligencia artificial',
+      example: 'Un asistente que consulta documentación interna y deriva preguntas a una persona.',
       text: 'Conecta la información de tu negocio con asistentes, búsquedas y procesos que ayuden a tu equipo. Definimos qué puede hacer la IA y cuándo debe intervenir una persona.',
       items: [
         'Agentes conversacionales y orquestación',
@@ -427,6 +483,7 @@ export class ContentPage {
       shortName: 'Cloud & DevOps',
       category: 'INFRAESTRUCTURA Y OPERACIÓN',
       name: 'Cloud & DevOps',
+      example: 'Un proceso reproducible para desplegar cambios y monitorear la aplicación.',
       text: 'Infraestructura y procesos de entrega que permiten desplegar, observar y mejorar el comportamiento de un sistema.',
       items: [
         'Arquitectura cloud e infraestructura como código',
@@ -439,6 +496,7 @@ export class ContentPage {
       shortName: 'Automatización',
       category: 'PROCESOS CONECTADOS',
       name: 'Automatización e integración',
+      example: 'Un flujo que registra consultas de la web en la herramienta comercial.',
       text: 'Conectamos herramientas y procesos para que la información fluya y el trabajo repetitivo deje de ser un obstáculo.',
       items: [
         'Integración de APIs y plataformas externas',
@@ -451,6 +509,7 @@ export class ContentPage {
       shortName: 'Diseño web',
       category: 'EXPERIENCIA DIGITAL',
       name: 'Diseño y desarrollo web',
+      example: 'Un sitio corporativo que guía al visitante desde la oferta hasta la consulta.',
       text: 'Una web debe ayudar a entender tu oferta y facilitar el siguiente paso. Diseñamos el recorrido desde la primera visita hasta la consulta, cotización o compra, con las conexiones que tu operación necesita.',
       items: [
         'Sitios corporativos, landing pages y tiendas online',
@@ -463,6 +522,7 @@ export class ContentPage {
       shortName: 'Branding',
       category: 'IDENTIDAD DE MARCA',
       name: 'Branding e identidad visual',
+      example: 'Un sistema visual para la web, las propuestas comerciales y el producto digital.',
       text: 'Cuando tu marca no expresa el valor de lo que haces, cada presentación exige explicarlo de nuevo. Creamos una identidad reconocible y coherente, pensada para aplicarse en tu web, tus materiales comerciales y tus productos digitales.',
       items: [
         'Definición de la marca a partir de su propuesta y público',
@@ -473,17 +533,14 @@ export class ContentPage {
   ];
   readonly values = [
     {
-      n: '01 / CRITERIO',
       title: 'Primero, entender.',
       text: 'Una tecnología es útil cuando responde a una necesidad concreta. Las decisiones empiezan por el problema.',
     },
     {
-      n: '02 / INGENIERÍA',
       title: 'La calidad se diseña.',
       text: 'Arquitectura, accesibilidad, seguridad y mantenimiento forman parte de la construcción desde el inicio.',
     },
     {
-      n: '03 / EVOLUCIÓN',
       title: 'Pensar más allá del lanzamiento.',
       text: 'El software vive y cambia. Construimos con una visión que contempla su operación y evolución.',
     },

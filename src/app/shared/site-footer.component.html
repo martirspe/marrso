@@ -3,14 +3,10 @@
     <div class="site-container">
       <div class="footer-intro">
         <div>
-          <p class="eyebrow">EL SIGUIENTE CAPÍTULO</p>
-          <h2>El próximo paso empieza<br />por <em>tu necesidad.</em></h2>
+          <h2>Hablemos de lo que<br />necesitas <em>resolver.</em></h2>
         </div>
         <div class="footer-invitation">
-          <p>
-            Identifica qué quieres mejorar, qué herramientas utilizas y qué resultado buscas.
-            Prepara un resumen para dar contexto a tu proyecto.
-          </p>
+          <p>Cuéntanos cómo trabajas hoy y qué te gustaría mejorar.</p>
           <a class="footer-cta" routerLink="/contacto"
             >Cuéntanos tu proyecto <svg lucideSparkles class="ui-icon" aria-hidden="true"></svg
           ></a>
@@ -18,9 +14,8 @@
       </div>
       <div class="footer-grid">
         <div class="footer-statement">
-          <span class="eyebrow">INGENIERÍA CON INTENCIÓN</span>
-          <p>Ideas ambiciosas.<br />Sistemas que las<br /><span>hacen posibles.</span></p>
-          <span class="location mono">HECHO EN PERÚ.<br />PENSADO PARA CRECER.</span>
+          <p>Software, IA y automatización <span>para empresas.</span></p>
+          <span class="location mono">PERÚ · DESDE 2012</span>
         </div>
         <nav aria-label="El estudio">
           <h3>El estudio</h3>
@@ -40,7 +35,6 @@
               >{{ product.name }}<small>{{ product.category }}</small></a
             >
           }
-          <span class="coming-label">Próximamente</span>
         </nav>
       </div>
       <div class="footer-consumer">
@@ -59,7 +53,10 @@
         <span>© {{ year }} MARRSO S.A.C.</span
         ><span class="footer-credit">Diseñado y desarrollado por MARRSO Studio.</span>
         <nav aria-label="Información legal">
-          <a routerLink="/privacidad">Privacidad</a><a routerLink="/terminos">Términos</a><button type="button" class="cookie-preferences-link" (click)="cookieConsent.show()">Preferencias de cookies</button>
+          <a routerLink="/privacidad">Privacidad</a><a routerLink="/terminos">Términos</a
+          ><button type="button" class="cookie-preferences-link" (click)="cookieConsent.show()">
+            Preferencias de cookies
+          </button>
         </nav>
       </div>
       <div

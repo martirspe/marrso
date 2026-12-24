@@ -114,14 +114,6 @@ footer {
 .footer-bottom a:hover {
   color: var(--accent);
 }
-.coming-label {
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 5px 10px;
-  font-size: 0.75rem;
-  color: var(--secondary);
-  margin-top: 12px;
-}
 .footer-word {
   position: relative;
   left: 50%;
@@ -295,5 +287,18 @@ footer {
   font-size: 0.75rem;
   color: var(--secondary);
 }
-.cookie-preferences-link { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.cookie-preferences-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.cookie-preferences-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cookie-preferences-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}

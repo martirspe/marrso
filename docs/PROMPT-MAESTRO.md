@@ -1,0 +1,74 @@
+﻿# Prompt maestro para evolucionar la web corporativa de MARRSO
+
+## Encargo
+
+Actúa como responsable de estrategia digital B2B, dirección de arte, UX, redacción comercial e ingeniería frontend. Evoluciona la web corporativa de MARRSO en este repositorio. Usa como estándar de calidad la claridad comercial, el acabado visual y el rigor técnico de una firma consolidada de servicios IT, consultoría tecnológica y mejora operativa. Construye una expresión visual propia de MARRSO.
+
+La web debe ayudar a un decisor a responder cuatro preguntas: qué problemas resuelve MARRSO, qué puede contratar, qué evidencia tiene para confiar y cómo puede iniciar una conversación. Prioriza que lleguen consultas con contexto suficiente para evaluar el proyecto. Usa el formulario como conversión principal y WhatsApp como vía complementaria.
+
+Empieza con una auditoría breve basada en el código y en la web ejecutada localmente cuando sea posible. Después implementa la mejora en el repositorio por etapas. Usa las prioridades de este documento para tomar decisiones reversibles y registra los supuestos que afecten al resultado. La entrega incluye código, contenido final y verificación.
+
+## 1. Punto de partida y fuentes
+
+- Lee AGENTS.md, README.md y docs/COPY-REVIEW.md, docs/DESIGN-SYSTEM.md, docs/ENVIRONMENT.md y docs/OPERATIONS.md. Contrasta la documentación con el código y los activos disponibles. Comprueba la versión del stack y los comandos en package.json.
+- Recorre Inicio, Servicios, Proyectos, Ecosistema, Estudio, Contacto, Privacidad y Términos. Revisa navegación, footer, pantallas móviles y ambos temas. Si puedes ejecutar el sitio, captura un antes de Inicio, Servicios y Contacto. Registra con qué entorno pudiste comprobar cada hallazgo.
+- Inspecciona src/app/app.routes.ts, src/app/app.routes.server.ts, src/styles.css, las páginas y componentes compartidos, el catálogo de productos y la estrategia SEO. Revisa src/server.ts, el contrato del formulario, el consentimiento y los módulos de tracking antes de tocar la conversión.
+- El sitio usa Angular 22 con renderizado y prerender, Tailwind 4, tokens semánticos, Geist y Lucide. Tiene temas Claro, Oscuro y Sistema, formulario con Amazon SES, acceso a WhatsApp y pruebas Vitest y Playwright. Reutiliza esta base.
+- La oferta publicada cubre ingeniería de software, inteligencia artificial, cloud y DevOps, automatización e integración, diseño y desarrollo web, y branding e identidad visual. Agrupa y prioriza estas seis capacidades conservando su alcance real.
+- MARRSO se presenta como un estudio peruano de software e IA aplicada con trayectoria desde 2012. Usa la formulación documentada y verifica cualquier dato adicional antes de publicarlo.
+- El ecosistema incluye Aloja, Agopify, Habix y Reclamo Fácil. Zendix y CotizaFlow figuran en desarrollo. Confirma nombres, estados y enlaces con el catálogo y las páginas antes de unificar su presentación.
+- Ordena los hallazgos por impacto en comprensión, confianza, conversión y esfuerzo. Registra para cada prioridad su evidencia, el cambio propuesto y cómo se comprobará.
+
+## 2. Posicionamiento y recorrido comercial
+
+- Diseña primero para responsables de negocio, operaciones y tecnología que evalúan un proveedor. Atiende a quien tiene un proceso fragmentado, necesita construir una plataforma o quiere introducir IA con un caso de uso concreto. Trata estos perfiles como hipótesis de trabajo mientras falten datos comerciales.
+- Sitúa la ingeniería aplicada a la operación como mensaje central. Presenta software, integración, IA y cloud como capacidades para resolver problemas concretos. Muestra web y branding como encargos que se pueden contratar individualmente o integrar cuando el alcance lo justifique.
+- Traduce la aspiración de consultoría y gestión operativa a actividades documentadas: descubrimiento, análisis de procesos, definición del alcance, diseño, implementación y evolución. Valida con MARRSO cualquier nueva línea comercial, incluida la gestión tercerizada de operaciones, el soporte gestionado y los acuerdos de nivel de servicio.
+- Usa como punto de partida editorial el titular «Software, IA y automatización para tu operación» y la bajada «Diseñamos sistemas a medida y conectamos las herramientas que usa tu empresa para simplificar procesos y dar seguimiento al trabajo». Ajusta ambos a la evidencia y a su lectura en cada pantalla.
+- Escribe en español profesional, directo y natural para Perú. Usa una voz consistente con el tuteo actual. Describe situaciones, entregables y usos con verbos concretos. Elimina eslóganes genéricos, repetición de titulares y etiquetas decorativas. Mantén el CTA principal «Cuéntanos tu proyecto» y adapta el secundario al siguiente paso de cada página.
+- Sustenta cada afirmación comercial con una fuente del proyecto o material aprobado. Publica cifras, clientes, marcas, testimonios, certificaciones, tiempos, precios, resultados y garantías únicamente con respaldo verificable. Registra las evidencias pendientes en la entrega, fuera de la experiencia pública.
+
+## 3. Contenido y arquitectura por página
+
+| Página                | Propósito y contenido                                                                                                                                                                                                                                                                                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inicio                | Presenta la oferta y sus destinatarios en la primera pantalla. Continúa con problemas reconocibles, capacidades agrupadas, Reclamo Fácil como prueba de producto propio, metodología y un cierre de contacto. Conserva una FAQ breve cuando resuelva dudas reales sobre alcance, sistemas existentes y cómo empezar.                                                                                 |
+| Servicios             | Organiza las seis capacidades en bloques fáciles de recorrer. Para cada una, explica cuándo conviene, qué puede incluir, qué entregables se pueden acordar y cómo se integra con lo existente. Usa ejemplos como escenarios ilustrativos. Mantén las anclas y el paso a Contacto con el servicio preseleccionado.                                                                                    |
+| Proyectos             | Presenta implementaciones propias con problema, flujo, decisiones de ingeniería y alcance comprobable. Desarrolla Reclamo Fácil como primer ejemplo usando el seguimiento de reclamaciones, el Libro de Reclamaciones Virtual y la separación de información por organización que documenta el sitio. Incorpora casos de clientes cuando haya materiales verificables y autorización de publicación. |
+| Ecosistema            | Funciona como catálogo de productos. Explica para quién es cada uno, qué problema atiende y cuál es su estado. Conserva los enlaces y anclas vigentes. Identifica las demostraciones conceptuales y los productos en desarrollo en su contexto. Enlaza a Proyectos cuando exista un análisis más profundo.                                                                                           |
+| Estudio               | Explica la evolución desde 2012 y cómo trabaja MARRSO. Conecta sus principios con decisiones concretas sobre arquitectura, entrega y evolución. Añade equipo, perfiles o alianzas si existe información publicable.                                                                                                                                                                                  |
+| Contacto              | Explica qué información ayuda a entender el proyecto y qué ocurre tras el envío según el flujo real. Reduce fricción, conserva la preselección por servicio y ofrece WhatsApp como alternativa. Diseña estados de error, espera y éxito, con mensajes accesibles y recuperación ante fallos.                                                                                                         |
+| Privacidad y Términos | Aplica el sistema visual y conserva su acceso desde el footer. Si un cambio funcional afecta el tratamiento de datos, documenta el impacto para revisión del responsable del sitio.                                                                                                                                                                                                                  |
+
+Haz que Proyectos y Ecosistema respondan a dos intenciones claras: evaluar cómo construye MARRSO y encontrar un producto propio. Conserva las URLs públicas y evita repetir el mismo catálogo completo en ambas rutas. Verifica que el menú y el footer hagan comprensible la diferencia.
+
+Presenta la metodología existente como cinco etapas: Descubrimiento, Diseño y arquitectura, Construcción, Puesta en marcha y Evolución. Conecta cada etapa con una decisión o entrega concreta según lo documentado, como alcance priorizado, arquitectura, incrementos verificables, transición operativa o mejoras planificadas.
+
+## 4. Dirección de arte e interacción
+
+- Define una composición editorial sobria con jerarquía tipográfica, retícula consistente, espacio suficiente y contraste. Usa la identidad existente, sus logotipos y su acento verde de manera selectiva. Revisa tamaños y espaciados antes de cambiar tipografía o paleta, y documenta si una decisión requiere ajustar los tokens.
+- En Inicio, combina un titular claro con un recurso visual que muestre producto o ingeniería. Prioriza capturas propias, demos existentes y diagramas de flujos reales. Usa imágenes autorizadas o generadas cuando cumplan una función editorial. Identifica los datos de muestra y evita que se interpreten como actividad de clientes.
+- Usa la geometría y el movimiento existentes cuando aporten al mensaje. Haz que la información y los CTA funcionen con movimiento reducido. Evita fondos animados persistentes, carruseles y efectos que compitan con la lectura.
+- Diseña los estados base, hover, foco, activo, deshabilitado, error y éxito desde los roles semánticos. Conserva la selección Claro/Oscuro/Sistema, el tema previo a la hidratación y los logotipos adecuados. Sigue AGENTS.md para Lucide y para el tratamiento de iconos decorativos.
+- Comprueba navegación táctil y por teclado, cierre con Escape, retorno de foco, anclas bajo el header fijo y convivencia entre consentimiento, WhatsApp y volver arriba. En móvil, ordena contenido y acciones según prioridad. Comprueba reflujo desde 320 px y mantén controles de 44 px donde corresponda.
+
+## 5. Implementación, medición y calidad
+
+- Implementa primero el shell y las reglas visuales compartidas, luego Inicio, Servicios y Contacto. Resuelve después Proyectos, Ecosistema y Estudio. Usa los componentes actuales y extrae contenido compartido solo donde reduzca duplicaciones reales sin alterar anclas ni integraciones.
+- Conserva rutas, fragmentos, parámetros de servicio, prerender, hidratación, títulos, metadescripciones, canonicals, datos estructurados, sitemap y robots. Alinea el contenido SEO con el texto visible. Verifica los enlaces internos, externos y a productos.
+- Conserva el contrato de /api/contact, su validación, el consentimiento y la integración con SES. Usa pruebas locales o intercepta el endpoint en QA. Evita envíos reales durante la verificación. Separa el éxito confirmado del intento de envío y la interacción con WhatsApp de una conversación efectiva.
+- Revisa el tracking actual antes de agregar eventos. Si hace falta ampliar medición, define clics en CTA, selección de servicio, clic a WhatsApp y envío confirmado, con nombres consistentes, consentimiento respetado y deduplicación donde corresponda. Excluye nombres, correos y mensajes de las propiedades de analítica. Propón como medición comercial la tasa de consultas calificadas y la tasa de envío confirmado cuando exista una línea base.
+- Usa WCAG 2.2 AA como objetivo de revisión. Comprueba estructura semántica, encabezados, etiquetas, contraste, orden de tabulación, foco, zoom, mensajes y reducción de movimiento. Registra el alcance de las comprobaciones manuales y automatizadas.
+- Optimiza recursos visuales, declara sus dimensiones, carga diferida bajo el primer pliegue cuando proceda y evita aplicar carga diferida al recurso que determina el LCP. Compara el tamaño de assets y bundles con el estado inicial. Usa LCP ≤ 2,5 s, INP ≤ 200 ms y CLS ≤ 0,1 como objetivos de campo al percentil 75 cuando haya datos. Identifica como laboratorio las mediciones locales.
+- Ejecuta npm test, npm run typecheck, npm run lint, npm run format:check y npm run test:e2e, según el entorno y la configuración del repo. Usa npm run env:check si tocas arranque o despliegue. Verifica pantallas estrechas, tablet y escritorio en ambos temas, más el modo Sistema. Actualiza pruebas afectadas y añade cobertura si hay una regresión concreta que la suite actual no detecta.
+- Conserva el contrato operativo y evita cambios de infraestructura durante el rediseño. Usa los ejemplos de entorno existentes sin introducir secretos. Entrega cambios listos para revisión local. El despliegue a producción requiere autorización independiente.
+
+## 6. Criterios de aceptación y entrega
+
+1. Inicio permite identificar qué hace MARRSO, para quién y cómo contactarla desde la primera pantalla. El mensaje se entiende en móvil y escritorio.
+2. Servicios explica las seis capacidades con entregables o escenarios útiles y cada CTA abre el formulario con el servicio correcto.
+3. Proyectos y Ecosistema tienen funciones diferenciadas. Los productos propios, demos y desarrollos en curso se identifican con claridad.
+4. Contacto funciona con teclado y muestra estados coherentes con la respuesta del servidor. WhatsApp, anclas y controles de navegación funcionan en móvil y escritorio.
+5. Las rutas existentes cargan, el contenido clave es indexable y las pruebas de regresión y renderizado pasan en el entorno disponible. Documenta cada verificación pendiente con su causa.
+6. Los temas conservan contraste y jerarquía. El diseño se verifica en Inicio, Servicios y Contacto con capturas representativas en móvil y escritorio, además de una revisión del resto del sitio.
+7. La entrega incluye un resumen de cambios por página, las decisiones de posicionamiento y diseño, los archivos clave, comandos y resultados de QA, capturas disponibles, límites de la medición y datos comerciales pendientes de validación.

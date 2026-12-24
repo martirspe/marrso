@@ -60,23 +60,20 @@
 .service-row:hover .service-action {
   color: var(--accent);
 }
-.scope-note,
-.studio-note {
+.scope-note {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 32px;
   margin-top: 36px;
 }
-.scope-note p,
-.studio-note p {
+.scope-note p {
   margin: 0;
   max-width: 62ch;
   color: var(--secondary);
   line-height: 1.7;
 }
-.scope-note a,
-.studio-note a {
+.scope-note a {
   flex-shrink: 0;
 }
 .featured-project {
@@ -138,10 +135,6 @@
   margin: 0;
   color: var(--secondary);
   line-height: 1.65;
-}
-.studio-note {
-  border-top: 1px solid var(--border);
-  padding-top: 28px;
 }
 .product-highlights {
   display: grid;
@@ -328,8 +321,7 @@
     grid-template-columns: 1fr;
     gap: 36px;
   }
-  .scope-note,
-  .studio-note {
+  .scope-note {
     flex-direction: column;
     align-items: start;
     gap: 16px;

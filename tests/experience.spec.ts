@@ -124,19 +124,34 @@ test('contact validation and delivery confirmation remain functional', async ({ 
   await expect(page.getByRole('status')).toContainText('Consulta enviada');
 });
 
+test('the home project links through to the relevant product demo', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Cómo construimos Reclamo Fácil' }).click();
+  await expect(page).toHaveURL(/\/proyectos#reclamo$/);
+  const caseStudy = page.locator('article#reclamo');
+  await expect(caseStudy).toContainText('plataforma multiempresa');
+  await expect(page.locator('app-ecosystem')).toHaveCount(0);
+
+  await caseStudy.getByRole('link', { name: 'Ver la demostración conceptual' }).click();
+  await expect(page).toHaveURL(/\/ecosistema#reclamo$/);
+  await expect(page.locator('app-ecosystem #reclamo')).toBeVisible();
+});
+
 test('service links clear the sticky header', async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/servicios');
     const links = page.locator('.services-index a');
-    for (let index = 0; index < await links.count(); index++) {
+    for (let index = 0; index < (await links.count()); index++) {
       const href = await links.nth(index).getAttribute('href');
       await links.nth(index).click();
-      await expect.poll(async () => {
-        const header = await page.locator('header').boundingBox();
-        const target = await page.locator(href!.slice(href!.indexOf('#'))).boundingBox();
-        return Math.round((target?.y ?? 0) - ((header?.y ?? 0) + (header?.height ?? 0)));
-      }).toBeGreaterThan(0);
+      await expect
+        .poll(async () => {
+          const header = await page.locator('header').boundingBox();
+          const target = await page.locator(href!.slice(href!.indexOf('#'))).boundingBox();
+          return Math.round((target?.y ?? 0) - ((header?.y ?? 0) + (header?.height ?? 0)));
+        })
+        .toBeGreaterThan(0);
     }
   }
 });
@@ -241,7 +256,10 @@ test('header logos, disclosure dismissal and WhatsApp destination', async ({ pag
   await page.mouse.click(20, menuBounds!.y + menuBounds!.height + 20);
   await expect(page.locator('#ecosystem-menu')).toHaveCount(0);
   await page.getByRole('button', { name: 'Ecosistema', exact: true }).click();
-  await page.locator('#ecosystem-menu a').filter({ hasText: 'Aloja Cloud' }).click();
+  await page
+    .locator('#ecosystem-menu')
+    .getByRole('link', { name: /^Aloja\b/ })
+    .click();
   await expect(page).toHaveURL(/ecosistema#aloja/);
   await expect(page.locator('#ecosystem-menu')).toHaveCount(0);
   const whatsapp = page.getByRole('link', { name: /Escribir a MARRSO por WhatsApp/ });

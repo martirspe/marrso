@@ -42,8 +42,7 @@
           <div id="ecosystem-menu" class="dropdown">
             <div class="dropdown-main">
               <a class="dropdown-heading" routerLink="/ecosistema"
-                ><span class="eyebrow">ECOSISTEMA MARRSO</span
-                ><strong>Productos propios.<br />Una visión compartida.</strong></a
+                ><strong>Ver todos los productos</strong></a
               >
               <div class="dropdown-products">
                 @for (product of products; track product.id) {
@@ -76,7 +75,6 @@
               </div>
             </div>
             <div class="product-preview">
-              <span class="eyebrow">DISEÑADO CON INTENCIÓN</span>
               <div class="preview-symbol" aria-hidden="true">
                 <svg
                   [lucideIcon]="selectedProduct().icon"
@@ -121,8 +119,8 @@
         routerLink="/contacto"
         routerLinkActive="active"
         ariaCurrentWhenActive="page"
-        >Contacto<svg lucideMessageCircle class="ui-icon" aria-hidden="true"></svg></a
-      >
+        >Contacto<svg lucideMessageCircle class="ui-icon" aria-hidden="true"></svg
+      ></a>
       <button
         #menuButton
         type="button"

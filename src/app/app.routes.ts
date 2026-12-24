@@ -4,7 +4,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home.page').then((m) => m.HomePage),
-    title: 'Desarrollo de software e inteligencia artificial en Perú — MARRSO',
+    title: 'Software, IA y automatización en Perú — MARRSO',
   },
   {
     path: 'ecosistema',
@@ -28,7 +28,7 @@ export const routes: Routes = [
     path: 'proyectos',
     loadComponent: () => import('./pages/content.page').then((m) => m.ContentPage),
     data: { page: 'proyectos' },
-    title: 'Proyectos de software, IA y cloud — MARRSO',
+    title: 'Proyectos de ingeniería de software — MARRSO',
   },
   {
     path: 'contacto',

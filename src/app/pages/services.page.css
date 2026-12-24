@@ -36,8 +36,64 @@
   scroll-margin-top: 96px;
 }
 
+.project-case {
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  scroll-margin-top: 96px;
+}
+
+.case-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin: 0 0 2rem;
+}
+
+.case-details > div {
+  padding: 1rem;
+  border-top: 2px solid var(--accent);
+  background: var(--surface-elevated);
+}
+
+.case-details dt {
+  font-weight: 650;
+}
+
+.case-details dd {
+  margin: 0.5rem 0 0;
+  color: var(--secondary);
+}
+
+.project-directory {
+  margin-top: 2rem;
+}
+
+.project-directory ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-directory li {
+  scroll-margin-top: 96px;
+}
+
+.services-page .service-grid .service-example {
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 0.875rem;
+}
+
+.service-example strong {
+  display: block;
+  color: var(--foreground);
+}
+
 .projects-page .section-head {
-  align-items: end;
+  align-items: flex-start;
   gap: 24px 64px;
   margin-bottom: clamp(32px, 5vw, 56px);
 }

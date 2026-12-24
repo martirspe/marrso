@@ -25,24 +25,22 @@ import { TrackingService } from '../shared/tracking.service';
   template: ` <app-site-shell
     ><main tabindex="-1" id="contenido" class="site-container contact-page">
       <div class="contact-intro">
-        <p class="eyebrow">CONSTRUYAMOS LO QUE SIGUE</p>
-        <h1 class="display">Dale forma<br />a tu <span>proyecto.</span></h1>
+        <h1 class="display">Cuéntanos <span>tu proyecto.</span></h1>
         <p class="lede">
           Cuéntanos qué necesitas desarrollar, integrar o mejorar. Revisaremos tu consulta y te
           responderemos por correo.
         </p>
-        <div class="contact-points">
-          <p><span>01</span> Tu negocio y sus objetivos.</p>
-          <p><span>02</span> El desafío que quieres resolver.</p>
-          <p><span>03</span> El resultado que necesitas conseguir.</p>
-        </div>
         <div class="contact-note">
-          <span class="eyebrow">HABLEMOS DE TU PROYECTO</span>
-          <p>Si prefieres conversar de inmediato, también puedes escribirnos por WhatsApp.</p>
+          <h2>Qué puedes incluir</h2>
+          <ul>
+            <li>El proceso que quieres mejorar o el producto que necesitas construir.</li>
+            <li>Las herramientas que usa tu equipo y qué debería poder hacer la solución.</li>
+          </ul>
+          <p>También puedes usar el botón de WhatsApp para escribirnos.</p>
         </div>
       </div>
       <div class="form-panel">
-        <h2 class="mono form-title">Cuéntanos tu proyecto</h2>
+        <h2 class="form-title">Consulta de proyecto</h2>
         <p class="form-help">
           Todos los campos son obligatorios salvo Empresa. Usaremos tus datos para responder esta
           consulta.
@@ -148,34 +146,25 @@ import { TrackingService } from '../shared/tracking.service';
     .contact-intro .lede {
       font-size: 1rem;
     }
-    .contact-points {
-      margin: 38px 0;
-    }
-    .contact-points p {
-      font-size: 0.875rem;
-      color: var(--secondary);
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border-subtle);
-      margin: 0;
-    }
-    .contact-points span {
-      font: 0.75rem var(--font-mono);
-      color: var(--lime);
-      margin-right: 18px;
-    }
     .contact-note {
+      margin-top: 2rem;
       border-left: 1px solid var(--lime);
       padding-left: 20px;
-      max-width: 390px;
     }
-    .contact-note .eyebrow {
-      font-size: 0.875rem;
+    .contact-note h2 {
+      font-size: 1rem;
+      font-weight: 650;
     }
-    .contact-note p {
+    .contact-note p,
+    .contact-note ul {
       font-size: 0.875rem;
       line-height: 1.8;
       color: var(--secondary);
       margin: 12px 0 0;
+    }
+    .contact-note ul {
+      padding-inline-start: 1.25rem;
+      list-style: disc;
     }
     .form-panel {
       background: var(--surface);
@@ -184,9 +173,8 @@ import { TrackingService } from '../shared/tracking.service';
       padding: 30px;
     }
     .form-title {
-      font-size: 0.875rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
+      font-size: 1.25rem;
+      font-weight: 650;
       border-bottom: 1px solid var(--border);
       padding-bottom: 22px;
       margin-bottom: 25px;

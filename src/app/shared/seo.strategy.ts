@@ -3,7 +3,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 const descriptions: Record<string, string> = {
-  '/': 'Desarrollamos software, soluciones de inteligencia artificial e infraestructura cloud para empresas en Perú. Conoce los servicios y productos de MARRSO.',
+  '/': 'MARRSO desarrolla software a medida, integra sistemas y aplica inteligencia artificial a procesos de empresas en Perú.',
   '/ecosistema':
     'Explora Aloja, Agopify, Habix, Reclamo Fácil, Zendix y CotizaFlow: productos digitales creados por el estudio MARRSO.',
   '/servicios':
@@ -11,7 +11,7 @@ const descriptions: Record<string, string> = {
   '/nosotros':
     'Conoce MARRSO, estudio peruano de software e IA aplicada. Desde 2012 desarrollamos plataformas, automatización y soluciones cloud.',
   '/proyectos':
-    'Conoce los productos y proyectos de MARRSO en software, inteligencia artificial e infraestructura cloud, y descubre cómo abordamos cada solución.',
+    'Conoce cómo MARRSO diseñó Reclamo Fácil, una plataforma multiempresa para registrar y dar seguimiento a reclamaciones.',
   '/contacto':
     'Cuéntanos qué necesitas desarrollar, integrar o mejorar. Contacta con MARRSO para hablar de software, IA, branding o diseño web.',
   '/privacidad':
