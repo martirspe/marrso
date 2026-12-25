@@ -222,12 +222,6 @@ import { CookieConsentService } from './cookie-consent.service';
       background: var(--primary);
       color: var(--primary-foreground);
     }
-    @media (min-width: 1024px) {
-      .cookie-panel {
-        left: auto;
-        right: calc(max(1.25rem, env(safe-area-inset-right)) + 4.25rem);
-      }
-    }
     @media (max-width: 480px) {
       .cookie-panel {
         bottom: 0.5rem;
