@@ -82,16 +82,6 @@
   scroll-margin-top: 96px;
 }
 
-.services-page .service-grid .service-example {
-  border-inline-start: 2px solid var(--accent);
-  padding-inline-start: 0.875rem;
-}
-
-.service-example strong {
-  display: block;
-  color: var(--foreground);
-}
-
 .projects-page .section-head {
   align-items: flex-start;
   gap: 24px 64px;
@@ -280,10 +270,25 @@
   line-height: 1.2;
 }
 
-.services-page .service-grid p {
+.services-page .service-description {
   grid-area: description;
+  display: grid;
+  gap: 16px;
+}
+
+.services-page .service-grid p {
   margin: 0;
   max-width: 58ch;
+}
+
+.services-page .service-example {
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 0.875rem;
+}
+
+.service-example strong {
+  display: block;
+  color: var(--foreground);
 }
 
 .services-page .service-grid ul {

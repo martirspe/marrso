@@ -206,10 +206,12 @@ const CONTENT = {
               <article [id]="service.id" [attr.aria-labelledby]="service.id + '-title'">
                 <span class="eyebrow">{{ service.category }}</span>
                 <h2 [id]="service.id + '-title'">{{ service.name }}</h2>
-                <p>{{ service.text }}</p>
-                <p class="service-example">
-                  <strong>Ejemplo de alcance</strong> {{ service.example }}
-                </p>
+                <div class="service-description">
+                  <p>{{ service.text }}</p>
+                  <p class="service-example">
+                    <strong>Ejemplo de alcance</strong> {{ service.example }}
+                  </p>
+                </div>
                 <ul>
                   @for (item of service.items; track item) {
                     <li>
